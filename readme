@@ -1,0 +1,58 @@
+Project_6_to_12
+A Chrome Dino Clone built during the "Dark Hours".
+
+"For when the data is gone, but the code must flow." - Inspired by the 6am to 12am
+offline reality.
+
+1. The Tech Stack
+Since you are doing this offline/manually, we are keeping it Zero Dependency. You
+only need a Browser and a Text Editor.
+Frontend: HTML5, CSS3, Vanilla JavaScript.
+Engine: HTML5 Canvas API (for high-performance 2D rendering).
+Physics: Custom AABB (Axis-Aligned Bounding Box) collision logic.
+Storage: localStorage (to save your high score so it persists after you close the
+tab).
+
+2. Folder Structure
+
+project_6_to_12/
+├── index.html # The skeleton and Canvas container
+├── style.css # Dark mode UI and Dino styling
+├── script.js # The Game Loop, Dino, and Cactus logic
+└── assets/ # (Optional) For Dino/Cactus PNGs
+•
+•
+•
+•
+
+3. Roadmap (The To-Do List)
+Phase 1: The Canvas (60 mins)
+Set up the <canvas> in HTML and get the "Context" in JS. Draw a simple square
+representing the Dino.
+Phase 2: Gravity & Jumping (90 mins)
+Implement the update() function. Add velocity and gravity . Make the Dino
+jump when Space is pressed and prevent infinite jumping (only jump if on the
+ground).
+Phase 3: The Obstacles (90 mins)
+Create a Cactus class. Use a timer or Math.random() to spawn them on the right
+side of the screen and move them left.
+Phase 4: Collision Detection (60 mins)
+Write the logic to check if the Dino's box overlaps a Cactus box. If true , set
+gameOver = true .
+
+4. Key Code Snippet (Physics)
+
+// Simple Gravity Logic to keep in mind:
+function update() {
+dino.y += dino.velocity;
+if (dino.y + dino.height < groundY) {
+dino.velocity += gravity; // Pulling down
+} else {
+dino.y = groundY - dino.height;
+dino.velocity = 0; // On the ground
+}
+}
+
+5. Development Philosophy
+Build this like the Dino: keep moving forward, jump over the bugs, and don't let the
+lack of connection stop the progress.
