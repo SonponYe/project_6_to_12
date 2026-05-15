@@ -1,58 +1,128 @@
-Project_6_to_12
-A Chrome Dino Clone built during the "Dark Hours".
-
-"For when the data is gone, but the code must flow." - Inspired by the 6am to 12am
-offline reality.
-
-1. The Tech Stack
-Since you are doing this offline/manually, we are keeping it Zero Dependency. You
-only need a Browser and a Text Editor.
-Frontend: HTML5, CSS3, Vanilla JavaScript.
-Engine: HTML5 Canvas API (for high-performance 2D rendering).
-Physics: Custom AABB (Axis-Aligned Bounding Box) collision logic.
-Storage: localStorage (to save your high score so it persists after you close the
-tab).
-
-2. Folder Structure
-
-project_6_to_12/
-├── index.html # The skeleton and Canvas container
-├── style.css # Dark mode UI and Dino styling
-├── script.js # The Game Loop, Dino, and Cactus logic
-└── assets/ # (Optional) For Dino/Cactus PNGs
-•
-•
-•
-•
-
-3. Roadmap (The To-Do List)
-Phase 1: The Canvas (60 mins)
-Set up the <canvas> in HTML and get the "Context" in JS. Draw a simple square
-representing the Dino.
-Phase 2: Gravity & Jumping (90 mins)
-Implement the update() function. Add velocity and gravity . Make the Dino
-jump when Space is pressed and prevent infinite jumping (only jump if on the
 ground).
-Phase 3: The Obstacles (90 mins)
-Create a Cactus class. Use a timer or Math.random() to spawn them on the right
-side of the screen and move them left.
-Phase 4: Collision Detection (60 mins)
-Write the logic to check if the Dino's box overlaps a Cactus box. If true , set
-gameOver = true .
+# Project 6 to 12
 
-4. Key Code Snippet (Physics)
+A Chrome Dino clone built for offline, zero-dependency development.
 
-// Simple Gravity Logic to keep in mind:
+This README is meant to be a build guide for the empty starter files in this project.
+
+## Tech Stack
+
+- HTML5 for the page structure
+- CSS3 for the visual style
+- Vanilla JavaScript for game logic
+- Canvas API for rendering the game
+- `localStorage` for saving the high score
+
+## Folder Structure
+
+```text
+project_6_to_12/
+├── index.html   # Page shell and canvas element
+├── style.css    # Layout, colors, typography, and game UI
+└── script.js    # Game loop, input, physics, obstacles, and score
+```
+
+## What Each File Should Do
+
+### `index.html`
+
+Keep this file small and focused. It should provide the game shell and connect the CSS and JS files.
+
+Build this structure:
+
+- A `<canvas>` element where the game is drawn
+- A small HUD area for score, high score, and game state
+- A start/restart button if you want manual control
+- A message area for instructions like “Press Space to jump”
+- Links to `style.css` and `script.js`
+
+Suggested HTML sections:
+
+- `header` for the title and instructions
+- `main` for the canvas and game HUD
+- `section` or `div` for score display
+- `canvas` with a fixed width and height
+- Optional `button` for restart
+
+### `style.css`
+
+This file should make the game readable, centered, and visually strong.
+
+Focus on:
+
+- Full-page layout and centering
+- Dark game theme or another clear visual direction
+- Canvas border, background, and spacing
+- Score panel and button styling
+- Responsive behavior for smaller screens
+
+Useful style groups to create:
+
+- `body` and page background
+- `header`, `main`, and layout containers
+- `canvas` styling
+- `button` styling
+- `.hidden`, `.game-over`, or other utility classes
+
+### `script.js`
+
+This is where the actual game should live. Keep the logic split into small functions so the code stays easy to understand.
+
+Recommended data objects:
+
+- `dino` for player position, size, velocity, and jump state
+- `obstacles` as an array of cactus objects
+- `gameState` or simple variables like `score`, `highScore`, and `gameOver`
+
+Recommended functions to build:
+
+- `init()` to set up the canvas, variables, and event listeners
+- `gameLoop()` to run update and draw every frame
+- `update()` to move the dino, obstacles, and score
+- `draw()` to render the background, dino, obstacles, and text
+- `handleJump()` or `onKeyDown()` to react to Space or ArrowUp
+- `spawnObstacle()` to create new cacti at random intervals
+- `checkCollision(dino, obstacle)` for collision detection
+- `resetGame()` to restart after a loss
+- `updateScore()` to manage score and high score display
+- `saveHighScore()` and `loadHighScore()` if you want persistence
+
+Suggested game structure:
+
+1. Get the canvas context.
+2. Define the dino, ground level, gravity, and jump strength.
+3. Spawn obstacles on a timer or with `Math.random()`.
+4. Move everything left on each frame.
+5. Check collisions between the dino and obstacles.
+6. Stop the loop or show game over when a collision happens.
+
+## Build Order
+
+1. Set up the canvas in `index.html`.
+2. Add basic styling in `style.css`.
+3. In `script.js`, draw a simple square for the dino.
+4. Add gravity and jumping.
+5. Add cactus obstacles.
+6. Add collision detection.
+7. Add score and restart logic.
+
+## Basic Physics Idea
+
+```js
 function update() {
-dino.y += dino.velocity;
-if (dino.y + dino.height < groundY) {
-dino.velocity += gravity; // Pulling down
-} else {
-dino.y = groundY - dino.height;
-dino.velocity = 0; // On the ground
-}
-}
+	dino.y += dino.velocity;
 
-5. Development Philosophy
-Build this like the Dino: keep moving forward, jump over the bugs, and don't let the
-lack of connection stop the progress.
+	if (dino.y + dino.height < groundY) {
+		dino.velocity += gravity;
+	} else {
+		dino.y = groundY - dino.height;
+		dino.velocity = 0;
+	}
+}
+```
+
+## Notes
+
+- Keep the first version simple: one dino, one cactus type, one jump key.
+- Add polish after the core loop works.
+- If you get stuck, build the smallest working version first and improve it step by step.
