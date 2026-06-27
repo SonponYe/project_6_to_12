@@ -3,10 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>6_to_12</title>
+    <title>Dino Run</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <canvas id="canvas" width="400" height="400"></canvas>
+    <header>
+        <h1>Dino Run</h1>
+        <p id="instructions">Press <kbd>Space</kbd> or <kbd>↑</kbd> to jump</p>
+    </header>
+
+    <main>
+        <div id="score-panel">
+            <span id="score-display">Score: 0</span>
+            <span id="high-score-display">Best: 0</span>
+        </div>
+
+        <div id="canvas-wrapper">
+            <canvas id="canvas" width="800" height="250"></canvas>
+            <div id="overlay">
+                <p id="overlay-message">Press Space to Start</p>
+                <button id="restart-btn" class="hidden">Restart</button>
+            </div>
+        </div>
+    </main>
+
     <script src="script.js"></script>
 </body>
 </html>
