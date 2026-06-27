@@ -42,7 +42,7 @@ const restartBtn = document.getElementById('restart-btn');
 function loadHighScore() {
     const saved = localStorage.getItem('dinoHighScore');
     if (saved) highScore = parseInt(saved, 10);
-    highScoreDisplay.textContent = `Best: ${highScore}`;
+    highScoreDisplay.textContent = `Best: ${Math.floor(highScore / 5)}`;
 }
 
 function saveHighScore() {
